@@ -1,0 +1,90 @@
+/* ==========================================================================
+   House style — tokens
+   The Thumpline look: espresso bar, warm paper, cream cards, rust and peach.
+   Reference: Threeline (editor and landing page).
+
+   Copy this file into an app, or link it:
+     <link rel="stylesheet" href="tokens.css">
+   Everything else (components.css, the app's own CSS) reads these variables.
+
+   Dark mode follows the system, unless <html data-theme="light|dark"> says
+   otherwise.
+   ========================================================================== */
+
+:root{
+  /* paper and ink */
+  --bg:          #f4f1ea;   /* the page: warm paper */
+  --panel:       #fffdf8;   /* cards, panels, menus: cream */
+  --panel-2:     #f7f2e9;   /* hover, inset, zebra rows */
+  --line:        #ddd5c8;   /* borders and rules */
+  --line-soft:   #e8e1d5;   /* quiet dividers */
+  --ink:         #2a2622;   /* text */
+  --ink-2:       #7a7066;   /* secondary text (see README: size rule) */
+  --sheet:       #ffffff;   /* music, charts, anything that must read on white */
+
+  /* the accent */
+  --accent:      #b5532b;   /* rust: fills, marks, focus, large text */
+  --accent-ink:  #8a3b1c;   /* rust for small text and links on paper */
+  --accent-soft: #f6e4da;   /* selected rows, "on" buttons, tints */
+  --on-accent:   #ffffff;   /* text on a rust fill */
+
+  /* the espresso bar: top bar, hero and footer bands, tooltips */
+  --bar:         #2a2622;
+  --bar-ink:     #f4f1ea;
+  --bar-mute:    #bdb3a6;
+  --bar-line:    #4a433c;
+  --bar-seg:     #3a332d;   /* background of a segmented control on the bar */
+  --peach:       #e9a27f;   /* the bold mark on dark: primary buttons, wordmark */
+  --on-peach:    #2a2622;
+
+  /* status */
+  --ok:          #3f7d4e;
+  --warn:        #b7791f;
+  --bad:         #b23a2e;
+
+  /* type */
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --body:    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* shape */
+  --r-sm:   7px;     /* fields, small buttons */
+  --r-md:   9px;     /* segmented controls */
+  --r-card: 12px;    /* cards and plates */
+  --r-pill: 999px;   /* buttons on landing pages and bars */
+  --shadow:    0 1px 2px rgba(60,40,20,.08), 0 14px 40px rgba(60,40,20,.08);
+  --shadow-sm: 0 1px 0 rgba(60,40,20,.04);
+  --focus:     0 0 0 3px rgba(181,83,43,.18);
+
+  /* layout */
+  --measure: 66ch;
+  --wide:    1080px;
+
+  color-scheme: light;
+}
+
+/* dark: the espresso goes all the way down, peach takes over from rust */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1a17; --panel:#26221e; --panel-2:#2f2a25; --line:#3d3731; --line-soft:#2f2a25;
+    --ink:#f1ebe1; --ink-2:#b0a598;
+    --accent:#e9a27f; --accent-ink:#f0b896; --accent-soft:#3a2a22; --on-accent:#2a2622;
+    --bar:#14110f; --bar-line:#3a342e; --bar-seg:#2a2520;
+    --ok:#7cc48c; --warn:#e3b45c; --bad:#e58a7e;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.44);
+    --shadow-sm:0 1px 0 rgba(0,0,0,.3);
+    --focus:0 0 0 3px rgba(233,162,127,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1d1a17; --panel:#26221e; --panel-2:#2f2a25; --line:#3d3731; --line-soft:#2f2a25;
+  --ink:#f1ebe1; --ink-2:#b0a598;
+  --accent:#e9a27f; --accent-ink:#f0b896; --accent-soft:#3a2a22; --on-accent:#2a2622;
+  --bar:#14110f; --bar-line:#3a342e; --bar-seg:#2a2520;
+  --ok:#7cc48c; --warn:#e3b45c; --bad:#e58a7e;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.44);
+  --shadow-sm:0 1px 0 rgba(0,0,0,.3);
+  --focus:0 0 0 3px rgba(233,162,127,.25);
+  color-scheme: dark;
+}

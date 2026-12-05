@@ -1,0 +1,10 @@
+{
+  "kid": "891cc4c5",
+  "build": "2026-12-05T19:07:04Z",
+  "files": [
+    {
+      "path": "data.enc",
+      "sha256": "6bb4074231eea5ff0204f0fd18566b7666d528b81b314a292750f0ede5f3ff07"
+    }
+  ]
+}

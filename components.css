@@ -1,0 +1,171 @@
+/* ==========================================================================
+   House style — components
+   Needs tokens.css first. Plain class names, no build step:
+     <link rel="stylesheet" href="tokens.css">
+     <link rel="stylesheet" href="components.css">
+   index.html shows every piece in use.
+   ========================================================================== */
+
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:2px; }
+input[type=checkbox], input[type=radio], input[type=range], progress{ accent-color:var(--accent); }
+::selection{ background:var(--accent-soft); }
+
+/* ---- type ---------------------------------------------------------------- */
+h1,h2,h3{ font-family:var(--display); font-weight:600; text-wrap:balance; margin:0; }
+h1{ font-size:clamp(2.4rem,6.2vw,4.1rem); line-height:1.03; letter-spacing:-.02em; }
+h2{ font-size:clamp(1.45rem,3vw,2rem); line-height:1.15; letter-spacing:-.01em; }
+h3{ font-size:1.0625rem; }
+p{ margin:0; }
+.eyebrow{ font-family:var(--display); font-style:italic; font-size:1.125rem; color:var(--ink-2); }
+.lede{ font-size:1.1875rem; line-height:1.62; color:var(--ink-2); }
+.note{ font-size:.9375rem; color:var(--ink-2); }
+.label{                      /* small caps label above a group, as on cards */
+  font:650 .6875rem/1.2 var(--body); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2);
+}
+a, .link{ color:var(--accent-ink); text-decoration:underline; text-decoration-color:var(--line);
+          text-underline-offset:3px; }
+a:hover, .link:hover{ text-decoration-color:var(--accent); text-decoration-thickness:2px; }
+kbd{
+  font:600 .8125em var(--mono); background:var(--panel);
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:1px 5px; white-space:nowrap;
+}
+
+/* the highlighter mark: one per page, on the phrase that matters */
+.mark{
+  color:var(--on-peach); padding:0 .1em; margin:0 -.1em;
+  background:linear-gradient(var(--peach),var(--peach)) no-repeat 0 62% / 0 78%;
+  animation:hs-sweep .72s cubic-bezier(.42,0,.18,1) .4s forwards;
+}
+@keyframes hs-sweep{ to{ background-size:100% 78%; } }
+
+/* ---- layout -------------------------------------------------------------- */
+.wrap{ max-width:var(--wide); margin:0 auto; padding:0 24px; }
+.col{ max-width:var(--measure); }
+
+/* ---- buttons --------------------------------------------------------------
+   .btn            plain, on paper
+   .btn.primary    rust fill: the one main action in an app's panels
+   .btn.on         toggled on
+   .btn.ghost      outline only
+   .btn.pill       rounded ends: landing pages and bars
+   .btn.sm         compact
+   Inside .bar or .band the same classes switch to their dark versions.     */
+.btn{
+  font:550 .9375rem/1 var(--body); color:var(--ink); text-decoration:none; cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:var(--r-sm);
+  background:var(--panel); border:1px solid var(--line);
+  transition:background .12s ease, border-color .12s ease, transform .12s ease;
+}
+.btn:hover{ background:var(--panel-2); }
+.btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:650; }
+.btn.primary:hover{ filter:brightness(1.06); }
+.btn.on{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink); font-weight:600; }
+.btn.ghost{ background:transparent; }
+.btn.pill{ border-radius:var(--r-pill); padding:13px 22px; font-size:1rem; font-weight:600; }
+.btn.pill:hover{ transform:translateY(-1px); }
+.btn.sm{ padding:6px 11px; font-size:.875rem; }
+.btn:disabled{ opacity:.45; cursor:default; }
+
+/* segmented control: a few .btn in a .seg */
+.seg{ display:inline-flex; gap:2px; padding:2px; border-radius:var(--r-md); background:var(--panel-2);
+      border:1px solid var(--line); }
+.seg .btn{ border-color:transparent; background:transparent; padding:5px 12px; }
+.seg .btn.on{ background:var(--panel); border-color:var(--line); color:var(--ink); box-shadow:var(--shadow-sm); }
+
+/* ---- the espresso bar: an app's top bar -------------------------------- */
+.bar{
+  background:var(--bar); color:var(--bar-ink);
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px; row-gap:4px; padding:9px 16px;
+}
+.bar .spacer{ flex:1; }
+.bar .sep{ width:1px; align-self:stretch; background:var(--bar-line); margin:5px 4px; }
+.bar .muted{ color:var(--bar-mute); }
+
+/* the wordmark: name split in two, first part cream, second peach */
+.brand{ font:700 17px/1 var(--body); letter-spacing:.2px; color:var(--bar-ink); margin-right:10px;
+        display:inline-flex; align-items:center; white-space:nowrap; }
+.brand span{ color:var(--peach); }
+.brand svg{ width:24px; height:24px; flex:0 0 auto; margin-right:9px; }
+.logo .tile{ fill:var(--bar-ink); } .logo .ln{ fill:var(--bar); } .logo .hi{ fill:var(--accent); }
+
+/* ---- bands: hero and footer on landing pages ----------------------------- */
+.band{ background:var(--bar); color:var(--bar-ink); }
+.band.hero{ padding:clamp(56px,10vh,108px) 0 clamp(56px,8vw,88px); }
+.band.foot{ padding:40px 0 64px; margin-top:clamp(64px,10vw,110px); }
+.band .eyebrow, .band .lede, .band .note, .band .label{ color:var(--bar-mute); }
+.band .brand{ font-size:1.25rem; margin:0 0 20px; }
+.band a:not(.btn){ color:var(--bar-ink); text-decoration-color:var(--bar-line); }
+.band a:not(.btn):hover{ text-decoration-color:var(--peach); }
+
+/* buttons on the dark */
+:is(.bar,.band) .btn{ background:transparent; border-color:transparent; color:#d9d2c6; }
+:is(.bar,.band) .btn:hover{ border-color:#6b625a; color:#fff; }
+:is(.bar,.band) .btn.on{ background:var(--bar-ink); border-color:var(--bar-ink); color:var(--bar); }
+:is(.bar,.band) .btn.primary{ background:var(--peach); border-color:var(--peach); color:var(--on-peach); }
+:is(.bar,.band) .btn.primary:hover{ color:var(--on-peach); filter:brightness(1.06); }
+:is(.bar,.band) .btn.ghost{ border-color:var(--bar-mute); color:var(--bar-ink); }
+:is(.bar,.band) .btn.ghost:hover{ border-color:var(--bar-ink); background:rgba(244,241,234,.08); }
+:is(.bar,.band) .seg{ background:var(--bar-seg); border-color:transparent; }
+:is(.bar,.band) .seg .btn.on{ background:var(--bar-ink); color:var(--bar); box-shadow:none; }
+:is(.bar,.band) :focus-visible{ outline-color:var(--peach); }
+:is(.bar,.band) .mark{ color:var(--on-peach); }
+
+/* ---- cards, plates, sheets ----------------------------------------------- */
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--r-card);
+  padding:12px 13px; box-shadow:var(--shadow-sm);
+}
+.card > .label:first-child{ display:block; margin:0 0 8px; }
+.plate{                      /* a showcase card on a landing page */
+  background:var(--panel); border:1px solid var(--line-soft); border-radius:var(--r-card);
+  padding:clamp(14px,2.4vw,26px); box-shadow:var(--shadow);
+}
+.sheet{                      /* music, charts: always on white, also in dark mode */
+  background:var(--sheet); color:#2a2622; border:1px solid #e6e0d6; border-radius:6px;
+  padding:14px clamp(10px,2vw,20px);
+}
+
+/* ---- form fields --------------------------------------------------------- */
+.field{
+  font:inherit; color:var(--ink); background:var(--panel);
+  border:1px solid var(--line); border-radius:var(--r-sm); padding:7px 10px; min-width:0;
+}
+.field:focus, .field:focus-visible{ outline:none; border-color:var(--accent); box-shadow:var(--focus); }
+.field::placeholder{ color:var(--ink-2); opacity:.8; }
+
+/* ---- small pieces -------------------------------------------------------- */
+.tip{ background:var(--bar); color:var(--bar-ink); font-size:.8125rem; padding:5px 9px; border-radius:6px; }
+.badge{ display:inline-block; font:650 .75rem/1 var(--body); padding:4px 8px; border-radius:var(--r-pill);
+        background:var(--accent-soft); color:var(--accent-ink); }
+.steps{ list-style:none; padding:0; margin:0; counter-reset:step; display:grid; gap:14px; }
+.steps > li{ display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:baseline; }
+.steps > li::before{
+  counter-increment:step; content:counter(step);
+  font:700 .75rem/20px var(--mono); text-align:center; width:20px; height:20px; border-radius:50%;
+  background:var(--accent); color:var(--on-accent); transform:translateY(-1px);
+}
+.dashes{ list-style:none; padding:0; margin:0; display:grid; gap:9px; }
+.dashes > li{ display:grid; grid-template-columns:14px 1fr; gap:12px; align-items:baseline; }
+.dashes > li::before{ content:""; height:1.5px; background:var(--accent); opacity:.55; transform:translateY(-4px); }
+hr{ border:0; border-top:1px solid var(--line); margin:24px 0; }
+
+.rise{ animation:hs-rise .8s cubic-bezier(.22,1,.3,1) both; }
+@keyframes hs-rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+@media (prefers-reduced-motion:reduce){
+  .rise, .mark{ animation:none; }
+  .mark{ background-size:100% 78%; }
+  .btn{ transition:none; }
+}
+@media print{
+  .bar, .band{ background:#fff; color:#000; }
+  .card, .plate{ box-shadow:none; }
+}
